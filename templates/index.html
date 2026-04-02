@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boggle</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Boggle</h1>
+
+  <p>Time left: <span id="timer">60</span> seconds</p>
+  <p>Score: <span id="score">0</span></p>
+  <p>High Score: <span id="high-score">{{ highscore }}</span></p>
+  <p>Games Played: <span id="games-played">{{ nplays }}</span></p>
+
+  <table border="1">
+    <tbody>
+      {% for row in board %}
+        <tr>
+          {% for letter in row %}
+            <td>{{ letter }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <form id="guess-form">
+    <input type="text" name="word" id="word" placeholder="Enter a word">
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="message"></p>
+  <ul id="guesses"></ul>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
